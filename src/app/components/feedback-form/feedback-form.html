@@ -1,0 +1,100 @@
+<div class="text-center my-4">
+  <!-- Fun Park Logo -->
+  <div class="d-inline-flex align-items-center justify-content-center park-logo">
+    <i class="bi bi-tree-fill text-success fs-1"></i>
+  </div>
+  <h1 class="mt-3 fw-bold park-title">Rate My Park</h1>
+  <p class="text-muted fs-5">Making parks smarter & more fun for everyone</p>
+</div>
+
+<div class="container feedback-container">
+  <h2 class="text-center mb-4">📝 Share Your Feedback</h2>
+
+  <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()" novalidate>
+    <!-- Name -->
+    <div class="mb-3">
+      <label for="name" class="form-label">👤 Your Name</label>
+      <input type="text" id="name" class="form-control" formControlName="name" />
+      <div *ngIf="feedbackForm.controls['name'].touched && feedbackForm.controls['name'].invalid"
+        class="text-danger small">Name is required</div>
+    </div>
+
+    <!-- Issue Type -->
+    <div class="mb-3">
+      <label class="form-label">🏷️ Select an Issue</label>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn issue-btn" [class.active]="feedbackForm.value.issueType === 'Light'"
+          (click)="feedbackForm.patchValue({issueType: 'Light'})">
+          <i class="bi bi-lightbulb-fill icon-light"></i>
+          Lighting
+        </button>
+
+        <button type="button" class="btn issue-btn" [class.active]="feedbackForm.value.issueType === 'Cleanliness'"
+          (click)="feedbackForm.patchValue({issueType: 'Cleanliness'})">
+          <i class="bi bi-trash-fill icon-clean"></i>
+          Cleanliness
+        </button>
+
+        <button type="button" class="btn issue-btn" [class.active]="feedbackForm.value.issueType === 'Security'"
+          (click)="feedbackForm.patchValue({issueType: 'Security'})">
+          <i class="bi bi-shield-lock-fill icon-secure"></i>
+          Security
+        </button>
+
+        <button type="button" class="btn issue-btn" [class.active]="feedbackForm.value.issueType === 'Other'"
+          (click)="feedbackForm.patchValue({issueType: 'Other'})">
+          <i class="bi bi-stars icon-other"></i>
+          Other
+        </button>
+      </div>
+    </div>
+
+    <!-- Description + Voice Input -->
+    <div class="mb-3 position-relative">
+      <label for="description" class="form-label">🗒️ Description</label>
+      <textarea id="description" class="form-control" rows="4" formControlName="description"
+        (input)="onDescriptionChange()"></textarea>
+
+      <!-- Mic button -->
+      <button type="button" class="mic-btn" (click)="startVoiceInput()">
+        <i class="bi bi-mic-fill"></i>
+      </button>
+
+      <!-- AI Suggestion -->
+      <div *ngIf="aiSuggestion" class="ai-suggestion mt-2">
+        💡 Suggested:
+        <span class="suggestion-text" (click)="applySuggestion()">
+          {{ aiSuggestion }}
+        </span>
+      </div>
+
+      <div *ngIf="feedbackForm.controls['description'].touched && feedbackForm.controls['description'].invalid"
+        class="text-danger small">
+        Description is required
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="d-grid mt-4">
+      <button type="submit" class="btn btn-submit" [disabled]="feedbackForm.invalid">
+        🚀 Submit Feedback
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-success">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="successModalLabel">🎉 Yay! Feedback Submitted!</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p>Thank you hero! You made our park happier</p>
+        <img src="https://img.icons8.com/color/96/confetti.png" alt="Confetti" />
+      </div>
+    </div>
+  </div>
+</div>

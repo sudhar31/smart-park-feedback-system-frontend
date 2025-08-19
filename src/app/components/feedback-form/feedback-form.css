@@ -1,0 +1,116 @@
+/* Container */
+.feedback-container {
+  max-width: 650px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: linear-gradient(135deg, #e8f5e9, #fffde7);
+  border-radius: 20px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+/* Logo + Title */
+.park-logo {
+  width: 90px; height: 90px;
+  background: radial-gradient(circle, #a5d6a7, #66bb6a);
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(102,187,106,0.5);
+}
+.park-title {
+  color: #2e7d32;
+  font-size: 2rem;
+  text-shadow: 1px 1px 3px #a5d6a7;
+}
+
+/* Common Issue Button */
+.issue-btn {
+  flex: 1 1 calc(50% - 10px);
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  background: #f1f8e9;
+  border: 2px solid #c8e6c9;
+  border-radius: 12px;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.issue-btn:hover {
+  transform: scale(1.05);
+  background: #dcedc8;
+}
+
+.issue-btn.active {
+  background: #66bb6a;
+  color: white;
+  border-color: #2e7d32;
+}
+
+/* Individual Icon Colors */
+.icon-light { color: #fbc02d; }   /* yellow bulb */
+.icon-clean { color: #43a047; }   /* green bin */
+.icon-secure { color: #1976d2; }  /* blue shield */
+.icon-other { color: #9c27b0; }   /* purple stars */
+
+.issue-btn i {
+  font-size: 1.5rem;
+}
+
+
+/* Mic Button */
+.mic-btn {
+  position: absolute;
+  right: 10px; bottom: 10px;
+  background: #43a047;
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  padding: 0.6rem;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+.mic-btn:hover {
+  transform: scale(1.1);
+  background: #2e7d32;
+}
+
+/* Submit Button */
+.btn-submit {
+  background: linear-gradient(to right, #66bb6a, #43a047);
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 12px;
+  color: white;
+  transition: transform 0.2s ease, background 0.3s;
+}
+.btn-submit:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(to right, #43a047, #2e7d32);
+}
+
+.ai-suggestion {
+  font-size: 0.9rem;
+  color: #2e7d32;
+  background: #e8f5e9;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.ai-suggestion:hover {
+  background: #c8e6c9;
+}
+
+.suggestion-text {
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
